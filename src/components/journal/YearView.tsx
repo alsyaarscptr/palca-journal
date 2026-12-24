@@ -27,9 +27,9 @@ export default async function YearView({
       : 'Setiap foto yang kamu simpan akan tersusun rapi dalam folder tahun, bulan, dan tanggal.';
 
   return (
-    <>
+    <section className={styles.shelfPanel}>
       <JournalPageHead
-        eyebrow="Album pribadi"
+        eyebrow="Rak kenangan"
         title={heading}
         subtitle={subtitle}
         action={
@@ -54,6 +54,7 @@ export default async function YearView({
           {years.map((group) => (
             <FolderCard
               key={group.year}
+              variant="album"
               title={String(group.year)}
               subtitle="Album tahun"
               count={group.count}
@@ -63,6 +64,6 @@ export default async function YearView({
           ))}
         </div>
       )}
-    </>
+    </section>
   );
 }

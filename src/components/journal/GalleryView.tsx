@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import DayGallery from '@/components/DayGallery';
+import JournalCrumbs, { type Crumb } from './JournalCrumbs';
 import JournalPageHead from './JournalPageHead';
 import EmptyState from './EmptyState';
 import {
@@ -9,7 +10,6 @@ import {
   getDayMemories,
   MONTH_NAMES,
   monthSlug,
-  weekdayName,
 } from '@/lib/journal';
 import styles from '@/app/journal/journal.module.css';
 
@@ -39,25 +39,24 @@ export default async function GalleryView({
   const monthHref = `${basePath}/${year}/${monthSlug(month)}`;
   const dateLabel = formatLongDate(year, month, day);
 
-  return (
-    <>
-      <JournalPageHead
-        eyebrow="Kenangan harian"
-        title={`${day} ${monthName} ${year}`}
-        subtitle={
-          memories.length > 0
-            ? `${weekdayName(year, month, day)} · ${memories.length} foto di hari ini.`
-            : `Belum ada foto yang tersimpan pada ${dateLabel}.`
-        }
-        crumbs={[
-          { label: rootLabel, href: rootHref },
-          { label: String(year), href: `${basePath}/${year}` },
-          { label: monthName, href: monthHref },
-          { label: daySlug(day) },
-        ]}
-      />
+  const crumbs: Crumb[] = [
+    { label: rootLabel, href: rootHref },
+    { label: String(year), href: `${basePath}/${year}` },
+    { label: monthName, href: monthHref },
+    { label: daySlug(day) },
+  ];
 
-      {memories.length === 0 ? (
+  if (memories.length === 0) {
+    return (
+      <>
+        <div className={styles.galleryCrumbs}>
+          <JournalCrumbs items={crumbs} />
+        </div>
+        <JournalPageHead
+          eyebrow="Kenangan harian"
+          title={`${day} ${monthName} ${year}`}
+          subtitle={`Belum ada foto yang tersimpan pada ${dateLabel}.`}
+        />
         <EmptyState
           title="Belum ada foto di tanggal ini"
           text="Kembali ke album bulan untuk memilih tanggal lain."
@@ -67,15 +66,22 @@ export default async function GalleryView({
             </Link>
           }
         />
-      ) : (
-        <DayGallery
-          memories={memories}
-          dateStr={dateKey(year, month, day)}
-          dateLabel={dateLabel}
-          backHref={monthHref}
-          isReadOnly={!allowEdit}
-        />
-      )}
+      </>
+    );
+  }
+
+  return (
+    <>
+      <div className={styles.galleryCrumbs}>
+        <JournalCrumbs items={crumbs} />
+      </div>
+      <DayGallery
+        memories={memories}
+        dateStr={dateKey(year, month, day)}
+        dateLabel={dateLabel}
+        backHref={monthHref}
+        isReadOnly={!allowEdit}
+      />
     </>
   );
 }

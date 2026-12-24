@@ -6,19 +6,35 @@
   padding: clamp(20px, 4vw, 48px);
   overflow: hidden;
   background:
-    radial-gradient(circle at 12% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 46%),
-    radial-gradient(circle at 88% 85%, rgba(226, 211, 196, 0.65) 0%, transparent 52%),
-    var(--cream);
+    radial-gradient(
+      circle at 10% 8%,
+      var(--panel) 0%,
+      transparent 46%
+    ),
+    radial-gradient(
+      circle at 92% 92%,
+      var(--bg-soft) 0%,
+      transparent 52%
+    ),
+    var(--bg);
+  transition: background-color 0.25s ease;
 }
 
 .container::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(63, 58, 54, 0.045) 1px, transparent 1px);
-  background-size: 22px 22px;
-  opacity: 0.55;
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.5;
   pointer-events: none;
+}
+
+.themeDock {
+  position: absolute;
+  top: clamp(14px, 2.4vw, 24px);
+  right: clamp(14px, 2.4vw, 24px);
+  z-index: 5;
 }
 
 .shell {
@@ -27,40 +43,40 @@
   width: 100%;
   max-width: 1080px;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
   align-items: center;
-  gap: clamp(28px, 5vw, 72px);
+  gap: clamp(26px, 5vw, 68px);
 }
 
 .card {
   position: relative;
   width: 100%;
-  padding: clamp(28px, 4vw, 44px);
+  padding: clamp(26px, 3.8vw, 42px);
   border-radius: 28px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(251, 248, 244, 0.72));
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 34px 80px -40px rgba(63, 58, 54, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(18px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  color: var(--ink);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .header {
-  margin-bottom: 28px;
+  margin-bottom: 26px;
 }
 
 .kicker {
   display: block;
-  margin-bottom: 10px;
-  font-size: 0.7rem;
+  margin-bottom: 9px;
+  font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--brown-strong);
+  color: var(--ink-muted);
 }
 
 .header h1 {
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 2.6vw, 2.5rem);
+  font-size: clamp(1.95rem, 2.6vw, 2.45rem);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -68,16 +84,16 @@
 }
 
 .header p {
-  margin-top: 10px;
+  margin-top: 9px;
   color: var(--ink-soft);
-  font-size: 0.93rem;
+  font-size: 0.9rem;
   line-height: 1.55;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 15px;
 }
 
 .inputGroup {
@@ -88,7 +104,7 @@
 
 .inputGroup label {
   margin-left: 2px;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -99,10 +115,10 @@
   width: 100%;
   padding: 13px 15px;
   border-radius: 14px;
-  border: 1px solid var(--border-color);
-  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
+  background: var(--surface);
   color: var(--ink);
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease,
     background-color 0.2s ease;
 }
@@ -112,23 +128,23 @@
 }
 
 .inputGroup input:hover {
-  border-color: rgba(169, 130, 106, 0.35);
+  border-color: var(--line-strong);
 }
 
 .inputGroup input:focus {
   outline: none;
-  border-color: var(--brown);
-  background: #fff;
-  box-shadow: 0 0 0 4px rgba(169, 130, 106, 0.14);
+  border-color: var(--primary);
+  background: var(--panel-strong);
+  box-shadow: 0 0 0 4px var(--primary-soft);
 }
 
 .error {
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid rgba(196, 84, 66, 0.18);
-  background: rgba(196, 84, 66, 0.1);
-  color: #9c3d32;
-  font-size: 0.85rem;
+  border: 1px solid var(--danger-soft);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 0.84rem;
   text-align: center;
 }
 
@@ -137,23 +153,24 @@
   align-items: center;
   justify-content: center;
   margin-top: 4px;
-  padding: 14px 18px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #96715a 0%, #a9826a 55%, #b28c73 100%);
-  color: #fffaf5;
-  font-size: 0.98rem;
+  padding: 13px 20px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   text-align: center;
   text-decoration: none;
-  box-shadow: 0 16px 30px -16px rgba(138, 103, 79, 0.85);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  box-shadow: 0 16px 30px -18px rgba(20, 24, 34, 0.6);
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+    background-color 0.2s ease;
 }
 
 .button:hover {
   transform: translateY(-1px);
-  filter: brightness(1.03);
-  box-shadow: 0 18px 32px -14px rgba(138, 103, 79, 0.9);
+  background: var(--primary-strong);
+  box-shadow: 0 20px 34px -18px rgba(20, 24, 34, 0.65);
 }
 
 .button:active {
@@ -161,30 +178,30 @@
 }
 
 .button:disabled {
-  opacity: 0.65;
+  opacity: 0.6;
   cursor: not-allowed;
   transform: none;
-  filter: none;
 }
 
 .footer {
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(63, 58, 54, 0.08);
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
   text-align: center;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   color: var(--ink-muted);
 }
 
 .footer a {
-  color: var(--brown-strong);
+  color: var(--ink);
   font-weight: 600;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s ease;
+  border-bottom: 1px solid var(--accent);
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .footer a:hover {
-  border-color: var(--brown);
+  color: var(--ink-soft);
+  border-color: var(--ink-muted);
 }
 
 .successContainer {
@@ -195,18 +212,19 @@
 }
 
 .successMessage {
-  padding: 16px;
+  padding: 15px;
   border-radius: 14px;
-  border: 1px solid rgba(95, 141, 112, 0.24);
-  background: rgba(95, 141, 112, 0.12);
-  color: #3f6b4f;
+  border: 1px solid var(--success-soft);
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 0.9rem;
   font-weight: 500;
 }
 
 @media (max-width: 860px) {
   .shell {
     grid-template-columns: 1fr;
-    max-width: 460px;
+    max-width: 440px;
     margin: 0 auto;
   }
 
@@ -217,10 +235,10 @@
 
 @media (max-width: 480px) {
   .container {
-    padding: 16px;
+    padding: 56px 14px 20px;
   }
 
   .card {
-    padding: 24px 20px;
+    padding: 24px 18px;
   }
 }

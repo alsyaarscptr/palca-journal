@@ -1,20 +1,18 @@
 .main {
   position: relative;
   min-height: 100vh;
-  padding: clamp(20px, 3.5vw, 40px) clamp(16px, 3vw, 32px) 72px;
-  background:
-    radial-gradient(circle at 10% 8%, rgba(255, 255, 255, 0.85) 0%, transparent 42%),
-    radial-gradient(circle at 90% 88%, rgba(226, 211, 196, 0.6) 0%, transparent 50%),
-    var(--cream);
+  padding: clamp(16px, 2.6vw, 28px) clamp(14px, 3vw, 34px) 64px;
+  background: var(--bg);
+  transition: background-color 0.25s ease;
 }
 
 .main::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: radial-gradient(rgba(63, 58, 54, 0.04) 1px, transparent 1px);
-  background-size: 22px 22px;
-  opacity: 0.5;
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.45;
   pointer-events: none;
   z-index: 0;
 }
@@ -27,38 +25,52 @@
   margin: 0 auto;
 }
 
+.shelfPanel {
+  margin-top: clamp(10px, 2vw, 18px);
+  padding: clamp(20px, 3vw, 34px);
+  border-radius: 32px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
 .pageHead {
-  margin: clamp(28px, 4.5vw, 52px) 0 clamp(26px, 3.5vw, 38px);
+  margin: clamp(20px, 3.4vw, 40px) 0 clamp(22px, 3vw, 32px);
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.shelfPanel .pageHead {
+  margin: 0 0 clamp(20px, 2.8vw, 28px);
 }
 
 .pageHeadRow {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 18px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
 .pageHeadText {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .eyebrow {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--brown-strong);
+  color: var(--ink-muted);
 }
 
 .pageTitle {
   font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 4vw, 3.15rem);
+  font-size: clamp(2rem, 3.8vw, 2.85rem);
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -66,9 +78,9 @@
 }
 
 .pageSubtitle {
-  max-width: 62ch;
+  max-width: 58ch;
   color: var(--ink-soft);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   line-height: 1.6;
 }
 
@@ -81,7 +93,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--ink-muted);
 }
 
@@ -103,7 +115,7 @@
 
 .crumbLink:hover {
   color: var(--ink);
-  border-color: var(--brown);
+  border-color: var(--line-strong);
 }
 
 .crumbCurrent {
@@ -113,48 +125,57 @@
 
 .folderGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 38px 24px;
-  padding-bottom: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+  gap: 32px 24px;
+  padding-bottom: 6px;
 }
 
 .folderGridDays {
-  grid-template-columns: repeat(auto-fill, minmax(188px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(164px, 1fr));
+  gap: 20px 16px;
+}
+
+.galleryCrumbs {
+  margin: 12px 2px 14px;
 }
 
 .empty {
-  margin-top: 8px;
-  padding: clamp(32px, 5vw, 58px) clamp(22px, 4vw, 48px);
+  margin-top: 4px;
+  padding: clamp(30px, 5vw, 54px) clamp(22px, 4vw, 46px);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
   text-align: center;
-  border-radius: 28px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(251, 248, 244, 0.72));
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 34px 80px -44px rgba(63, 58, 54, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px -30px rgba(20, 24, 34, 0.45);
 }
 
 .emptyIcon {
   display: grid;
   place-items: center;
-  width: 58px;
-  height: 58px;
-  border-radius: 20px;
-  background: rgba(169, 130, 106, 0.14);
-  color: var(--brown-strong);
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  transform: rotate(-4deg);
+}
+
+:global([data-theme='dark']) .emptyIcon {
+  color: var(--primary);
 }
 
 .emptyIcon svg {
-  width: 26px;
-  height: 26px;
+  width: 25px;
+  height: 25px;
 }
 
 .emptyTitle {
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
   font-weight: 500;
   color: var(--ink);
 }
@@ -162,7 +183,7 @@
 .emptyText {
   max-width: 46ch;
   color: var(--ink-soft);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   line-height: 1.6;
 }
 
@@ -180,28 +201,42 @@
   gap: 8px;
   padding: 10px 18px;
   border-radius: 999px;
-  border: 1px solid var(--border-color);
-  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--line);
+  background: var(--panel-strong);
   color: var(--ink-soft);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 600;
   transition: background-color 0.2s ease, color 0.2s ease,
-    border-color 0.2s ease;
+    border-color 0.2s ease, transform 0.18s ease;
 }
 
 .backLink:hover {
-  background: #fff;
+  transform: translateY(-1px);
   color: var(--ink);
-  border-color: rgba(169, 130, 106, 0.45);
+  border-color: var(--line-strong);
 }
 
 @media (max-width: 640px) {
+  .main {
+    padding: 14px 12px 48px;
+  }
+
+  .shelfPanel {
+    padding: 18px 14px 22px;
+    border-radius: 24px;
+  }
+
   .folderGrid {
-    grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
-    gap: 28px 16px;
+    grid-template-columns: repeat(auto-fill, minmax(154px, 1fr));
+    gap: 26px 14px;
   }
 
   .folderGridDays {
-    grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+    gap: 16px 12px;
+  }
+
+  .pageSubtitle {
+    font-size: 0.86rem;
   }
 }

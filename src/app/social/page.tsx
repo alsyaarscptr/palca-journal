@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import SearchUsers from './SearchUsers';
 import FriendRequests from './FriendRequests';
 import FriendsList from './FriendsList';
-import Link from 'next/link';
+import JournalHeader from '@/components/JournalHeader';
 
 export default async function SocialPage() {
   const session = await auth();
@@ -48,17 +48,17 @@ export default async function SocialPage() {
 
   return (
     <main className={styles.main}>
-      <div className={styles.staticBackground}>
-        <div className={styles.overlay}></div>
-      </div>
-
       <div className={styles.contentContainer}>
+        <JournalHeader
+          userName={session.user.name}
+          backHref="/"
+          backLabel="Kembali ke rak"
+        />
         <header className={styles.header}>
-          <div className={styles.headerTop}>
-            <h1 className="title">Sosial</h1>
-            <Link href="/" className={styles.backBtn}>← Kembali ke Jurnal</Link>
-          </div>
-          <p className="subtitle">Temukan teman dan bagikan momen indahmu.</p>
+          <h1 className={styles.pageTitle}>Sosial</h1>
+          <p className={styles.pageSubtitle}>
+            Temukan teman dan intip rak kenangan mereka.
+          </p>
         </header>
 
         <section className={styles.section}>

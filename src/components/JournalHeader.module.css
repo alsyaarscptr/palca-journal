@@ -2,9 +2,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 20px;
+  gap: 10px 20px;
   flex-wrap: wrap;
-  padding: 6px 0;
+  padding: 4px 2px;
 }
 
 .brand {
@@ -17,57 +17,66 @@
 .brandMark {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 8px 18px -10px rgba(63, 58, 54, 0.45);
-  color: var(--brown-strong);
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #e2c47f, var(--accent));
+  color: #2c3040;
+  box-shadow: 0 12px 22px -14px rgba(35, 39, 51, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform: rotate(-4deg);
 }
 
 .brandMark svg {
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
 }
 
 .brandText {
   font-family: var(--font-hand);
-  font-size: 1.5rem;
+  font-size: 1.65rem;
   line-height: 1;
   font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 6px 18px;
+  gap: 7px 9px;
   flex-wrap: wrap;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
 }
 
 .link {
-  padding: 6px 2px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--glass-strong);
   color: var(--ink-soft);
   font-weight: 500;
-  border-bottom: 1px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  backdrop-filter: blur(10px);
+  transition: transform 0.18s ease, background-color 0.2s ease,
+    color 0.2s ease, border-color 0.2s ease;
 }
 
 .link:hover {
+  transform: translateY(-1px);
   color: var(--ink);
-  border-color: var(--brown);
+  background: var(--panel-strong);
+  border-color: var(--line-strong);
 }
 
 .greeting {
-  color: var(--ink-muted);
+  padding: 0 3px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
 }
 
 .logout {
-  padding: 7px 14px;
+  padding: 8px 15px;
   border-radius: 999px;
-  border: 1px solid var(--border-color);
-  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid transparent;
   color: var(--ink-soft);
   font-size: 0.78rem;
   font-weight: 600;
@@ -76,13 +85,23 @@
 }
 
 .logout:hover {
-  background: #fff;
   color: var(--ink);
-  border-color: rgba(169, 130, 106, 0.45);
+  background: var(--panel-strong);
+  border-color: var(--line);
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   .greeting {
     display: none;
+  }
+
+  .brandText {
+    font-size: 1.45rem;
+  }
+
+  .brandMark {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
   }
 }

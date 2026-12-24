@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { register } from '@/app/auth-actions';
 import AuthShowcase from '@/components/AuthShowcase';
+import ThemeToggle from '@/components/ThemeToggle';
 import styles from '../login/login.module.css';
 import Link from 'next/link';
 
@@ -28,8 +29,11 @@ export default function RegisterPage() {
 
   return (
     <main className={styles.container}>
+      <div className={styles.themeDock}>
+        <ThemeToggle />
+      </div>
       <div className={styles.shell}>
-        <AuthShowcase />
+        <AuthShowcase mode="register" />
 
         <div className={styles.card}>
           <div className={styles.header}>

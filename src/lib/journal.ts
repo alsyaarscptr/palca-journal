@@ -15,30 +15,38 @@ export const MONTH_NAMES = [
   'Desember',
 ];
 
+export interface PreviewImage {
+  url: string;
+  width: number | null;
+  height: number | null;
+}
+
 export interface YearGroup {
   year: number;
   count: number;
-  images: string[];
+  images: PreviewImage[];
 }
 
 export interface MonthGroup {
   month: number;
   name: string;
   count: number;
-  images: string[];
+  images: PreviewImage[];
 }
 
 export interface DayGroup {
   day: number;
   weekday: string;
   count: number;
-  images: string[];
+  images: PreviewImage[];
 }
 
 export interface GalleryMemory {
   id: string;
   imageUrl: string;
   caption: string | null;
+  width: number | null;
+  height: number | null;
 }
 
 export function isValidYear(value: string): boolean {
@@ -96,8 +104,8 @@ export function formatLongDate(year: number, month: number, day: number): string
   });
 }
 
-function pushImage(images: string[], imageUrl: string): string[] {
-  const next = [...images, imageUrl];
+function pushImage(images: PreviewImage[], image: PreviewImage): PreviewImage[] {
+  const next = [...images, image];
   return next.length > 3 ? next.slice(-3) : next;
 }
 
@@ -105,7 +113,7 @@ export async function getYearGroups(userId: string): Promise<YearGroup[]> {
   const memories = await prisma.memory.findMany({
     where: { userId },
     orderBy: { date: 'asc' },
-    select: { date: true, imageUrl: true },
+    select: { date: true, imageUrl: true, width: true, height: true },
   });
 
   const groups = new Map<number, YearGroup>();
@@ -113,7 +121,11 @@ export async function getYearGroups(userId: string): Promise<YearGroup[]> {
     const year = memory.date.getUTCFullYear();
     const group = groups.get(year) ?? { year, count: 0, images: [] };
     group.count += 1;
-    group.images = pushImage(group.images, memory.imageUrl);
+    group.images = pushImage(group.images, {
+      url: memory.imageUrl,
+      width: memory.width,
+      height: memory.height,
+    });
     groups.set(year, group);
   }
 
@@ -133,7 +145,7 @@ export async function getMonthGroups(
       },
     },
     orderBy: { date: 'asc' },
-    select: { date: true, imageUrl: true },
+    select: { date: true, imageUrl: true, width: true, height: true },
   });
 
   const groups = new Map<number, MonthGroup>();
@@ -147,7 +159,11 @@ export async function getMonthGroups(
         images: [],
       };
     group.count += 1;
-    group.images = pushImage(group.images, memory.imageUrl);
+    group.images = pushImage(group.images, {
+      url: memory.imageUrl,
+      width: memory.width,
+      height: memory.height,
+    });
     groups.set(month, group);
   }
 
@@ -168,7 +184,7 @@ export async function getDayGroups(
       },
     },
     orderBy: { date: 'asc' },
-    select: { date: true, imageUrl: true },
+    select: { date: true, imageUrl: true, width: true, height: true },
   });
 
   const groups = new Map<number, DayGroup>();
@@ -182,7 +198,11 @@ export async function getDayGroups(
         images: [],
       };
     group.count += 1;
-    group.images = pushImage(group.images, memory.imageUrl);
+    group.images = pushImage(group.images, {
+      url: memory.imageUrl,
+      width: memory.width,
+      height: memory.height,
+    });
     groups.set(day, group);
   }
 
@@ -204,7 +224,13 @@ export async function getDayMemories(
       },
     },
     orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
-    select: { id: true, imageUrl: true, caption: true },
+    select: {
+      id: true,
+      imageUrl: true,
+      caption: true,
+      width: true,
+      height: true,
+    },
   });
 
   return memories;

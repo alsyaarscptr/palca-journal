@@ -64,6 +64,7 @@ export default async function DayView({
           {days.map((group) => (
             <FolderCard
               key={group.day}
+              variant="day"
               title={daySlug(group.day)}
               subtitle={group.weekday}
               count={group.count}

@@ -1,105 +1,314 @@
-.folder {
+.card {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  margin-top: 30px;
-  border-radius: 24px;
   color: var(--ink);
   text-decoration: none;
-  isolation: isolate;
   transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
 }
 
-.folder:hover {
-  transform: translateY(-5px);
-}
-
-.folder:focus-visible {
-  outline: 3px solid rgba(169, 130, 106, 0.5);
+.card:focus-visible {
+  outline: 3px solid var(--focus-ring);
   outline-offset: 4px;
 }
 
-.tab {
-  position: absolute;
-  top: -14px;
-  left: 22px;
-  width: 42%;
-  max-width: 170px;
-  height: 30px;
-  border-radius: 14px 18px 0 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(251, 247, 242, 0.78));
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  border-bottom: none;
-  backdrop-filter: blur(14px);
-  z-index: 0;
+.card:hover {
+  transform: translateY(-5px);
 }
 
-.stackWrap {
-  position: relative;
-  z-index: 1;
-  height: 118px;
-  width: 78%;
-  margin: 0 auto -26px;
-  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.folder:hover .stackWrap {
-  transform: translateY(-6px);
-}
-
-.body {
-  position: relative;
-  z-index: 2;
+/* ── Year album card (bookshelf) ───────────────────────────── */
+.album {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 18px 18px 16px;
-  border-radius: 22px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.84), rgba(247, 242, 236, 0.72));
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 22px 45px -24px rgba(63, 58, 54, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  justify-content: space-between;
+  min-height: 214px;
+  padding: 18px 18px 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--surface-muted);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 14px 30px -26px rgba(20, 24, 34, 0.55);
 }
 
-.subtitle {
-  font-size: 0.68rem;
+.album:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 24px 40px -28px rgba(20, 24, 34, 0.6);
+}
+
+.albumTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.albumTitles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kicker {
+  font-size: 0.64rem;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-muted);
-  font-weight: 600;
 }
 
-.labelRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.title {
+.albumTitle {
   font-family: var(--font-hand);
-  font-size: 1.75rem;
+  font-size: 2.15rem;
   line-height: 1;
   font-weight: 600;
   color: var(--ink);
 }
 
+.albumArt {
+  position: relative;
+  height: 116px;
+  margin: 4px -8px 0;
+  overflow: hidden;
+}
+
+/* ── Month frosted folder (second reference) ───────────────── */
+.month {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.folderArt {
+  position: relative;
+  width: 100%;
+  height: 168px;
+}
+
+.folderPhotos {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 0;
+  height: 130px;
+  z-index: 1;
+}
+
+.folderFront {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100px;
+  z-index: 2;
+  border-radius: 18px;
+  background: linear-gradient(
+    155deg,
+    var(--glass-strong) 0%,
+    var(--glass) 52%,
+    var(--surface) 100%
+  );
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 22px 36px -24px rgba(20, 24, 34, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -14px 24px -18px rgba(20, 24, 34, 0.22);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  overflow: hidden;
+}
+
+.folderTab {
+  position: absolute;
+  top: -12px;
+  left: 18px;
+  width: 40%;
+  height: 24px;
+  border-radius: 11px 14px 0 0;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  border-bottom: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.sticker {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: 10px;
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  transform: rotate(-5deg);
+  box-shadow: 0 8px 14px -10px rgba(20, 24, 34, 0.45);
+}
+
+.month:hover .folderFront {
+  box-shadow: 0 28px 44px -24px rgba(20, 24, 34, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -12px 22px -16px rgba(20, 24, 34, 0.18);
+}
+
+.month:hover .folderFront,
+.month:hover .folderTab {
+  background: linear-gradient(
+    155deg,
+    var(--panel-strong) 0%,
+    var(--glass-strong) 60%,
+    var(--surface) 100%
+  );
+}
+
+.monthMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.monthTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.monthYear {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* ── Date card (a page from the journal) ───────────────────── */
+.day {
+  display: flex;
+  flex-direction: column;
+  min-height: 192px;
+  padding: 16px 16px 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 30px -26px rgba(20, 24, 34, 0.5);
+}
+
+.day::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+
+.dayTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.dayNumber {
+  font-family: var(--font-hand);
+  font-size: 2.55rem;
+  line-height: 0.95;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.day .kicker {
+  margin-top: 2px;
+  padding-left: 2px;
+}
+
+.dayArt {
+  position: relative;
+  height: 86px;
+  margin: auto -6px 0;
+  overflow: hidden;
+}
+
+.day:hover {
+  border-color: var(--line-strong);
+}
+
+/* ── Shared card wrapper hover rules ───────────────────────── */
+.card:hover .stack {
+  opacity: 1;
+}
+
 @media (max-width: 640px) {
-  .folder {
-    margin-top: 22px;
+  .album {
+    min-height: 178px;
+    padding: 14px 14px 0;
+    border-radius: 20px;
   }
 
-  .stackWrap {
+  .albumArt {
     height: 96px;
   }
 
-  .body {
-    padding: 15px 14px 13px;
-    border-radius: 18px;
+  .albumTitle {
+    font-size: 1.8rem;
   }
 
-  .title {
-    font-size: 1.5rem;
+  .folderArt {
+    height: 142px;
+  }
+
+  .folderPhotos {
+    height: 112px;
+  }
+
+  .folderFront {
+    height: 84px;
+    border-radius: 15px;
+    box-shadow: 0 16px 28px -22px rgba(20, 24, 34, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .folderTab {
+    height: 20px;
+    top: -10px;
+  }
+
+  .sticker {
+    top: 13px;
+    left: 14px;
+    min-width: 38px;
+    height: 28px;
+    font-size: 1.05rem;
+  }
+
+  .monthTitle {
+    font-size: 0.92rem;
+  }
+
+  .day {
+    min-height: 164px;
+    padding: 13px 12px 0;
+  }
+
+  .dayNumber {
+    font-size: 2.1rem;
+  }
+
+  .dayArt {
+    height: 70px;
   }
 }

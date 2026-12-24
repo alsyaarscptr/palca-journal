@@ -46,6 +46,8 @@ export async function uploadMemory(formData: FormData) {
         date,
         imageUrl,
         caption: caption || null,
+        width: uploadResult.width ?? null,
+        height: uploadResult.height ?? null,
         userId: session.user.id,
       },
     });

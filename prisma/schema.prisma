@@ -70,6 +70,8 @@ model Memory {
   date      DateTime
   imageUrl  String
   caption   String?  @db.Text
+  width     Int?
+  height    Int?
   userId    String?  // Made optional initially to handle existing data
   user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())

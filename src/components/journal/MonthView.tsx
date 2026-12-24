@@ -51,6 +51,7 @@ export default async function MonthView({
           {months.map((group) => (
             <FolderCard
               key={group.month}
+              variant="month"
               title={group.name}
               subtitle={String(year)}
               count={group.count}

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { logout } from '@/app/auth-actions';
+import ThemeToggle from './ThemeToggle';
 import styles from './JournalHeader.module.css';
 
 interface JournalHeaderProps {
@@ -21,7 +22,7 @@ export default function JournalHeader({
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.7"
+            strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
           >
@@ -43,6 +44,7 @@ export default function JournalHeader({
           </Link>
         )}
         {userName && <span className={styles.greeting}>Hai, {userName}</span>}
+        <ThemeToggle />
         <form action={logout}>
           <button type="submit" className={styles.logout}>
             Keluar

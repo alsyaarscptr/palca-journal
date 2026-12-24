@@ -1,23 +1,22 @@
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
+  gap: 5px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(63, 58, 54, 0.08);
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
   color: var(--ink-soft);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 1;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
   white-space: nowrap;
-  box-shadow: 0 4px 10px -6px rgba(63, 58, 54, 0.35);
 }
 
 .icon {
-  width: 14px;
-  height: 14px;
-  color: var(--brown);
+  width: 13px;
+  height: 13px;
+  color: var(--ink-muted);
   flex: none;
 }
