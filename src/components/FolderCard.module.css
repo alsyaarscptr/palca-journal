@@ -1,0 +1,105 @@
+.folder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-top: 30px;
+  border-radius: 24px;
+  color: var(--ink);
+  text-decoration: none;
+  isolation: isolate;
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.folder:hover {
+  transform: translateY(-5px);
+}
+
+.folder:focus-visible {
+  outline: 3px solid rgba(169, 130, 106, 0.5);
+  outline-offset: 4px;
+}
+
+.tab {
+  position: absolute;
+  top: -14px;
+  left: 22px;
+  width: 42%;
+  max-width: 170px;
+  height: 30px;
+  border-radius: 14px 18px 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(251, 247, 242, 0.78));
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-bottom: none;
+  backdrop-filter: blur(14px);
+  z-index: 0;
+}
+
+.stackWrap {
+  position: relative;
+  z-index: 1;
+  height: 118px;
+  width: 78%;
+  margin: 0 auto -26px;
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.folder:hover .stackWrap {
+  transform: translateY(-6px);
+}
+
+.body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 18px 16px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.84), rgba(247, 242, 236, 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 22px 45px -24px rgba(63, 58, 54, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.subtitle {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.title {
+  font-family: var(--font-hand);
+  font-size: 1.75rem;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .folder {
+    margin-top: 22px;
+  }
+
+  .stackWrap {
+    height: 96px;
+  }
+
+  .body {
+    padding: 15px 14px 13px;
+    border-radius: 18px;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+}

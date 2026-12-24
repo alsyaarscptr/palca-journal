@@ -1,18 +1,30 @@
 :root {
-  /* Warm Premium Aesthetic Palette */
-  --bg-color: #fdf8f3;
-  --text-color: #4a3728;
-  --text-muted: #a38d7d;
-  --primary-color: #8d6e63;
-  --primary-hover: #6d4c41;
-  --surface-color: #ffffff;
-  --border-color: #e8dfd5;
-  --shadow-color: rgba(78, 52, 46, 0.05);
-  --accent-light: #f9f4f0;
-  
-  --font-sans: var(--font-sans), 'Outfit', sans-serif;
-  --font-serif: var(--font-serif), 'Lora', serif;
-  --font-hand: var(--font-hand), 'Caveat', cursive;
+  --cream: #f3efea;
+  --cream-deep: #e8e0d6;
+  --panel: #fbf9f6;
+  --paper: #fffdf9;
+  --ink: #3f3a36;
+  --ink-soft: #6c645c;
+  --ink-muted: #9a8f84;
+  --brown: #a9826a;
+  --brown-strong: #8a664e;
+  --brown-soft: #eadfd4;
+  --hairline: rgba(63, 58, 54, 0.12);
+  --shadow-soft: 0 22px 55px -24px rgba(63, 58, 54, 0.35);
+
+  --bg-color: var(--cream);
+  --text-color: var(--ink);
+  --text-muted: var(--ink-muted);
+  --primary-color: var(--brown);
+  --primary-hover: var(--brown-strong);
+  --surface-color: var(--panel);
+  --border-color: var(--hairline);
+  --shadow-color: rgba(63, 58, 54, 0.08);
+  --accent-light: var(--brown-soft);
+
+  --font-sans: var(--font-outfit), 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-lora), 'Lora', Georgia, serif;
+  --font-hand: var(--font-caveat), 'Caveat', cursive;
 }
 
 * {
@@ -21,9 +33,13 @@
   padding: 0;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background-color: var(--bg-color);
-  color: var(--text-color);
+  background-color: var(--cream);
+  color: var(--ink);
   font-family: var(--font-sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -42,7 +58,20 @@ button {
   background: none;
 }
 
-/* Utility Classes */
+input,
+textarea {
+  font-family: inherit;
+}
+
+::selection {
+  background: rgba(169, 130, 106, 0.24);
+}
+
+:focus-visible {
+  outline: 2px solid rgba(169, 130, 106, 0.65);
+  outline-offset: 3px;
+}
+
 .container {
   max-width: 1000px;
   margin: 0 auto;
@@ -52,7 +81,7 @@ button {
 .title {
   font-family: var(--font-serif);
   font-size: 3rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-color);
   margin-bottom: 0.5rem;
   text-align: center;
@@ -68,16 +97,16 @@ button {
 .card {
   background: var(--surface-color);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  box-shadow: 0 4px 12px var(--shadow-color);
+  border-radius: 20px;
+  box-shadow: 0 16px 40px -24px rgba(63, 58, 54, 0.35);
   padding: 1.5rem;
 }
 
 .btn {
   background-color: var(--primary-color);
-  color: #fff;
+  color: #fffaf5;
   padding: 0.6rem 1.2rem;
-  border-radius: 6px;
+  border-radius: 10px;
   font-weight: 500;
   transition: background-color 0.2s ease;
 }

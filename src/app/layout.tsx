@@ -2,24 +2,27 @@ import type { Metadata } from 'next';
 import { Outfit, Lora, Caveat } from 'next/font/google';
 import './globals.css';
 
-const outfit = Outfit({ 
+const outfit = Outfit({
   subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-outfit',
+  display: 'swap',
 });
 
 const lora = Lora({
   subsets: ['latin'],
-  variable: '--font-serif',
+  variable: '--font-lora',
+  display: 'swap',
 });
 
 const caveat = Caveat({
   subsets: ['latin'],
-  variable: '--font-hand',
+  variable: '--font-caveat',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'My Daily Memory Journal',
-  description: 'A beautiful place to store everyday memories.',
+  title: 'Jurnal Kenangan',
+  description: 'Tempat hangat untuk menyimpan momen indah setiap hari.',
 };
 
 export default function RootLayout({
@@ -28,10 +31,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${outfit.variable} ${lora.variable} ${caveat.variable}`}>
-        {children}
-      </body>
+    <html
+      lang="id"
+      className={`${outfit.variable} ${lora.variable} ${caveat.variable}`}
+    >
+      <body>{children}</body>
     </html>
   );
 }

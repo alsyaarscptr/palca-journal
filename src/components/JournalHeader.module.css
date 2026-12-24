@@ -1,0 +1,88 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+
+.brandMark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 18px -10px rgba(63, 58, 54, 0.45);
+  color: var(--brown-strong);
+}
+
+.brandMark svg {
+  width: 18px;
+  height: 18px;
+}
+
+.brandText {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px 18px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+}
+
+.link {
+  padding: 6px 2px;
+  color: var(--ink-soft);
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--ink);
+  border-color: var(--brown);
+}
+
+.greeting {
+  color: var(--ink-muted);
+}
+
+.logout {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.logout:hover {
+  background: #fff;
+  color: var(--ink);
+  border-color: rgba(169, 130, 106, 0.45);
+}
+
+@media (max-width: 520px) {
+  .greeting {
+    display: none;
+  }
+}
